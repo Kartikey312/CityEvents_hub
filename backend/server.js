@@ -1,17 +1,13 @@
 import dotenv from "dotenv";
-dotenv.config(); 
+dotenv.config(); // 👈 MUST be at the top
 
 import express from "express";
-import mongoose from "mongoose";
-import cors from "cors";
 import session from "express-session";
 import passport from "passport";
+import cors from "cors";
+import mongoose from "mongoose";
 
-import eventsRoutes from "./routes/events.js";
-import leadsRoutes from "./routes/leads.js";
 import authRoutes from "./auth/google.js";
-
-import "./cron.js";
 
 const app = express();
 
@@ -25,23 +21,14 @@ app.use(express.json());
 app.use(session({
   secret: process.env.SESSION_SECRET,
   resave: false,
-  saveUninitialized: false,
-  cookie: {
-    sameSite: "lax"
-  }
+  saveUninitialized: false
 }));
 
 app.use(passport.initialize());
 app.use(passport.session());
 
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log("MongoDB connected"))
-  .catch(err => console.error(err));
-
-app.use("/api/events", eventsRoutes);
-app.use("/api/leads", leadsRoutes);
 app.use("/auth", authRoutes);
 
-app.listen(process.env.PORT, () => {
-  console.log(`Server running on port ${process.env.PORT}`);
+app.listen(5000, () => {
+  console.log("Server running on port 5000");
 });
